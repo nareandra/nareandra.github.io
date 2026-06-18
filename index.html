@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Midathala Narendra — Robotics & ADAS Engineer</title>
+<title>Midathala Narendra — V2X & AI Engineer</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -681,7 +681,7 @@
   <div class="about-grid">
     <div class="about-text reveal">
       <p>
-        I am a <strong>robotics and ADAS engineer</strong> currently pursuing my Master's degree in Computer Science at the <span>University of Aizu, Japan</span>. My work sits at the intersection of embedded systems, AI perception, and vehicular communication.
+        I am a <strong>software and AI engineer</strong> currently pursuing my Master's degree in Computer Science at the <span>University of Aizu, Japan</span>. My work sits at the intersection of embedded systems, AI perception, and vehicular communication.
       </p>
       <p>
         My flagship project is a <strong>V2X communication framework</strong> built from the ground up — deploying ROS2 pipelines across NVIDIA Jetson and Ubuntu systems, integrating YOLOv8 for real-time traffic sign detection, and implementing TCP/MQTT messaging layers for reliable cross-network data transmission.
@@ -741,6 +741,21 @@
         <span class="skill-tag">MTSD Dataset</span>
         <span class="skill-tag">Object Detection</span>
         <span class="skill-tag">Dataset Training</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <div class="skill-icon">📊</div>
+      <div class="skill-group-title">Machine Learning / Data Science</div>
+      <div class="skill-tags">
+        <span class="skill-tag">scikit-learn</span>
+        <span class="skill-tag">pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Regression</span>
+        <span class="skill-tag">Random Forest</span>
+        <span class="skill-tag">EDA</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">Seaborn</span>
       </div>
     </div>
 
@@ -826,6 +841,62 @@
         <li>MQTT broker layer for network-independent reliable messaging</li>
         <li>Transitioning from EasyOCR to YOLOv8 for improved OCR accuracy</li>
         <li>Ongoing: GUI visualization & production-level V2X deployment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="project-card reveal">
+    <div class="project-meta">
+      <div class="project-num">02</div>
+      <div class="project-status">● Complete</div>
+      <div class="project-year">2025</div>
+    </div>
+    <div class="project-content">
+      <h3 class="project-title">Medical Cost Prediction — ML Regression</h3>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">scikit-learn</span>
+        <span class="tech-pill">pandas</span>
+        <span class="tech-pill">NumPy</span>
+        <span class="tech-pill">Matplotlib</span>
+        <span class="tech-pill">Seaborn</span>
+      </div>
+      <p class="project-desc">
+        An end-to-end supervised regression pipeline that predicts individual medical insurance charges from the Medical Cost Personal dataset (1,338 records) — covering full EDA, preprocessing, model comparison, and interpretability.
+      </p>
+      <ul class="project-highlights">
+        <li>Exploratory data analysis: distributions, correlation heatmap & charge analysis by smoking status</li>
+        <li>One-hot encoding of categorical features via a scikit-learn ColumnTransformer</li>
+        <li>Compared Linear Regression, Decision Tree & Random Forest on MAE, MSE, RMSE and R²</li>
+        <li>Random Forest achieved the best performance — R² = 0.87, MAE ≈ $2,550</li>
+        <li>Feature-importance analysis flagged smoking status, BMI & age as the top cost drivers</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="project-card reveal">
+    <div class="project-meta">
+      <div class="project-num">03</div>
+      <div class="project-status">● Complete</div>
+      <div class="project-year">2025</div>
+    </div>
+    <div class="project-content">
+      <h3 class="project-title">Temperature Forecasting — Linear Regression</h3>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">scikit-learn</span>
+        <span class="tech-pill">pandas</span>
+        <span class="tech-pill">NumPy</span>
+        <span class="tech-pill">Matplotlib</span>
+      </div>
+      <p class="project-desc">
+        A time-series Linear Regression model that forecasts the next hour's temperature from the current and previous two hours, built on real hourly weather data from Saga, Japan.
+      </p>
+      <ul class="project-highlights">
+        <li>Engineered time-lag features T(t), T(t−1), T(t−2) for next-hour prediction</li>
+        <li>Achieved MAE 0.37 °C and RMSE 0.49 °C on the held-out test set</li>
+        <li>Recursive multi-step forecasting projecting a 48-hour temperature outlook</li>
+        <li>Actual-vs-predicted line and scatter visualizations for error analysis</li>
       </ul>
     </div>
   </div>
