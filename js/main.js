@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // Mobile navigation drawer
+  // Mobile navigation drawer toggle
   const navToggle = document.getElementById('nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   if (navToggle && mobileMenu) {
@@ -19,8 +19,8 @@
   }
 
   // Active navigation highlight on scroll
-  const sectionIds = ['about', 'projects', 'skills', 'experience', 'education', 'contact'];
-  const navLinks = Array.from(document.querySelectorAll('.navlinks a'));
+  const sectionIds = ['projects', 'approach', 'expertise', 'background', 'contact'];
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   if ('IntersectionObserver' in window && navLinks.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -32,7 +32,7 @@
           });
         });
       },
-      { rootMargin: '-35% 0px -55% 0px' }
+      { rootMargin: '-32% 0px -56% 0px' }
     );
     sectionIds.forEach((id) => {
       const el = document.getElementById(id);
@@ -40,14 +40,14 @@
     });
   }
 
-  // Interactive inspection for SVG architecture diagram nodes + accessible mobile flow
+  // Interactive SVG architecture node inspector + accessible mobile flow
   function setupDiagramInspector(diagramId, titleElId, detailElId, branchPairIndices) {
     const diagram = document.getElementById(diagramId);
     const titleEl = document.getElementById(titleElId);
     const detailEl = document.getElementById(detailElId);
     if (!diagram || !titleEl || !detailEl) return;
 
-    const archBox = diagram.closest('.arch-box');
+    const archContainer = diagram.closest('.arch-container');
     const nodes = Array.from(diagram.querySelectorAll('.arch-node'));
     const mobileButtons = [];
 
@@ -70,7 +70,7 @@
       });
     });
 
-    if (archBox) {
+    if (archContainer) {
       const mobileFlow = document.createElement('div');
       mobileFlow.className = 'arch-mobile-flow';
       mobileFlow.setAttribute('aria-label', `${diagram.getAttribute('aria-label') || 'Architecture layers'} (mobile view)`);
@@ -113,11 +113,11 @@
         }
       }
 
-      const inspector = archBox.querySelector('.arch-inspector');
-      archBox.insertBefore(mobileFlow, inspector);
+      const inspector = archContainer.querySelector('.arch-inspector');
+      archContainer.insertBefore(mobileFlow, inspector);
     }
   }
 
-  setupDiagramInspector('v2x-diagram', 'v2x-layer-name', 'v2x-layer-detail', [7, 9]);
-  setupDiagramInspector('kalki-diagram', 'kalki-layer-name', 'kalki-layer-detail', [5]);
+  setupDiagramInspector('v2x-diagram', 'v2x-layer-name', 'v2x-layer-detail', [5]);
+  setupDiagramInspector('kalki-diagram', 'kalki-layer-name', 'kalki-layer-detail', []);
 })();
