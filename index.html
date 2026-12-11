@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261211b">
+  <link rel="stylesheet" href="css/styles.css?v=20261211c">
 </head>
 <body>
 
@@ -162,7 +162,7 @@
           <rect x="248" y="232" width="182" height="62" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="1.4"/>
           <text x="339" y="254" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">INFRASTRUCTURE V2I</text>
           <text x="339" y="271" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">MQTT / Mosquitto</text>
-          <text x="339" y="286" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">IP Broker · SQLite Logging</text>
+          <text x="339" y="286" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">IP Broker · Postgres / JSONL</text>
 
           <!-- Bottom Telemetry Bar -->
           <rect x="75" y="314" width="310" height="30" rx="5" fill="#0f172a" stroke="#334155"/>
@@ -202,15 +202,15 @@
         <div class="story-strip">
           <div class="story-col">
             <span class="story-label">Current Problem</span>
-            <p>Conventional ADAS systems process onboard sensor data locally within individual vehicles rather than sharing it directly with nearby traffic. As a result, vehicles remain blind to hazards beyond their own sensor range—especially when cellular connectivity is unavailable or unreliable.</p>
+            <p>Conventional ADAS systems primarily process camera, LiDAR, and onboard sensor data within individual vehicles rather than sharing it directly with nearby traffic—leaving vehicles blind to hazards outside their own sensor range when cellular connectivity is unavailable or unreliable.</p>
           </div>
           <div class="story-col">
             <span class="story-label">Why It Matters</span>
-            <p>Cooperative V2X communication lets a vehicle that detects an obstacle, pedestrian, or road hazard warn surrounding traffic before they reach it. Direct wireless exchange improves situational awareness without relying solely on cellular networks or centralized infrastructure.</p>
+            <p>Cooperative V2X communication enables a vehicle detecting an object or road hazard to alert nearby vehicles before they encounter the same situation, extending situational awareness beyond single-vehicle sensors without relying solely on cellular networks.</p>
           </div>
           <div class="story-col">
-            <span class="story-label">Proposed Solution</span>
-            <p>A ROS 2 Humble framework on NVIDIA Jetson combining camera, LiDAR, and GPS perception to evaluate road conditions, encode hazards into ETSI-inspired CAM and DENM messages, and broadcast cooperative alerts via direct 920 MHz RF (V2V) and Mosquitto MQTT (V2I).</p>
+            <span class="story-label">Framework Objective</span>
+            <p>A ROS 2 Humble V2X framework on NVIDIA Jetson Orin Nano that processes locally detected road users and fused environmental hazards into CAM and DENM messages, broadcasting cooperative alerts via direct 920 MHz RF (V2V) and Mosquitto MQTT (V2I).</p>
           </div>
         </div>
 
@@ -260,7 +260,7 @@
                 <text x="318" y="81" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">ROS 2 Processing + TF2</text>
               </g>
 
-              <g class="arch-node" tabindex="0" data-layer="3. YOLOv8 OBJECT DETECTION" data-detail="GPU-accelerated road-user detection &amp; tracking on Jetson + dedicated custom YOLOv8n speed-sign detector (~97% mAP@50, 92.4% mAP@50:95).">
+              <g class="arch-node" tabindex="0" data-layer="3. YOLOv8 OBJECT DETECTION" data-detail="GPU-accelerated COCO-trained YOLOv8 detection (pedestrian, bicycle, car, motorcycle, bus, truck) with IoU Hungarian tracking IDs, confidence filtering, and duplicate suppression on Jetson Orin Nano.">
                 <rect x="442" y="40" width="176" height="56" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
                 <text x="530" y="63" fill="#ea580c" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">EDGE VISION</text>
                 <text x="530" y="81" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">YOLOv8 + Object Tracking</text>
@@ -299,10 +299,10 @@
                 <text x="440" y="349" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Remote Monitor (Linux / systemd)</text>
               </g>
 
-              <g class="arch-node" tabindex="0" data-layer="8. SQLITE HISTORICAL EVENT STORAGE" data-detail="Centralized SQLite logging persists hazard alerts, timestamps, and latency measurements for reproducible research evaluation.">
+              <g class="arch-node" tabindex="0" data-layer="8. POSTGRESQL &amp; JSONL EVENT LOGGING" data-detail="Server-side MQTT recorder persists CAM telemetry and DENM hazard events to PostgreSQL tables (v2x_denm_events, v2x_cam_telemetry) with JSONL audit logs and end-to-end latency calculations.">
                 <rect x="636" y="312" width="200" height="48" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
                 <text x="736" y="332" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">STORAGE</text>
-                <text x="736" y="349" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">SQLite Event Log</text>
+                <text x="736" y="349" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">PostgreSQL + JSONL Log</text>
               </g>
             </svg>
           </div>
@@ -312,38 +312,88 @@
           </div>
         </div>
 
-        <!-- Two-Column Contributions + Applied ML Metrics -->
+        <!-- Two-Column Implementation & System Profile -->
         <div class="v2x-body-grid">
-          <div>
+          <div class="impl-sections">
             <h4 class="subhead">What I Implemented</h4>
-            <ul class="clean-list">
-              <li><strong>Multi-sensor ROS 2 ingest:</strong> Integrated RGB camera, 2D LiDAR, and u-blox GPS with timestamp association and TF2 coordinate transforms.</li>
-              <li><strong>Edge AI detection &amp; tracking:</strong> Built GPU-accelerated YOLOv8 road-user detection with persistent track IDs, confidence filtering, and duplicate suppression on NVIDIA Jetson.</li>
-              <li><strong>Custom speed-limit sign detector:</strong> Trained and deployed a dedicated YOLOv8n traffic-sign model alongside general road-user detection.</li>
-              <li><strong>Camera–LiDAR association &amp; hazard checks:</strong> Projected visual bounding boxes onto LiDAR scans for object distance estimation and ego-path risk assessment.</li>
-              <li><strong>ETSI-inspired CAM/DENM OBU &amp; wireless links:</strong> Built custom ROS 2 hazard-message generation over <strong>Digi XBee XR 920 MHz DigiMesh</strong> (direct V2V RF) and <strong>Mosquitto MQTT</strong> (V2I), with deduplication, TTL expiration, and SQLite event logging.</li>
-              <li><strong>System instrumentation:</strong> Measured inference latency, sensor rates, RF payload sizes, and communication delays under Linux <code>systemd</code> orchestration.</li>
-            </ul>
+
+            <div class="impl-block">
+              <h5>Multi-sensor ROS 2 Integration</h5>
+              <ul class="clean-list">
+                <li>Integrated RGB camera (Logitech C920), 2D LiDAR (YDLIDAR T-mini Plus SH), and u-blox GPS using custom ROS 2 Humble nodes.</li>
+                <li>Implemented nanosecond header timestamp association and <code>tf2_ros</code> coordinate transformations.</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>Multi-class Object Detection and Tracking</h5>
+              <ul class="clean-list">
+                <li>Implemented GPU-accelerated YOLOv8 object detection using COCO-trained weights.</li>
+                <li>Detects multiple road-user categories including pedestrians, bicycles, cars, motorcycles, buses, and trucks.</li>
+                <li>Implemented confidence filtering, persistent IoU Hungarian tracking IDs, and IoU duplicate suppression.</li>
+                <li>Optimized edge inference for NVIDIA Jetson Orin Nano (FP16 CUDA execution, model warmup, bounded worker threading).</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>Camera–LiDAR Fusion</h5>
+              <ul class="clean-list">
+                <li>Associated camera-based 2D object detections with LiDAR angular scan clusters across the calibrated horizontal field of view.</li>
+                <li>Used LiDAR range measurements for object distance estimation, temporal track smoothing, and ego-lane environmental hazard checks.</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>V2X Message Generation and Communication</h5>
+              <ul class="clean-list">
+                <li>Developed custom ROS 2 components for periodic CAM and event-driven DENM message generation.</li>
+                <li>Implemented direct RF-based communication using <strong>Digi XBee XR 920 MHz DigiMesh</strong> modules with MTU-aligned compact packets.</li>
+                <li>Implemented <strong>MQTT</strong>-based communication for distributed data exchange with automatic broker reconnection.</li>
+                <li>Implemented RF DENM deduplication and TTL expiration in the serial manager, alongside server-side <strong>PostgreSQL &amp; JSONL</strong> event logging for received CAM/DENM telemetry.</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>System Instrumentation</h5>
+              <ul class="clean-list">
+                <li>Evaluated object detection inference latency/FPS, sensor publishing rates, compressed RF payload sizes, and communication delays.</li>
+                <li>Configured Linux <code>systemd</code> execution, process lock protection, auto-restart policies, and journal monitoring.</li>
+              </ul>
+            </div>
           </div>
 
           <aside class="ml-focus-panel">
             <div class="metric-callout">
-              <div class="metric-kicker">ISOLATED MODEL EVALUATION · CUSTOM SPEED-SIGN DETECTOR (YOLOv8n)</div>
-              <div class="metric-pair">
-                <div><strong>~97%</strong><span>mAP@50</span></div>
-                <div><strong>92.4%</strong><span>mAP@50:95</span></div>
+              <div class="metric-kicker">VERIFIED SYSTEM ARCHITECTURE &amp; PROTOCOL PROFILE</div>
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <strong>2 Hz CAM / Event DENM</strong>
+                  <span>Priority-queued OBU alerts over ROS 2, RF &amp; MQTT</span>
+                </div>
+                <div class="spec-cell">
+                  <strong>&lt; 160 B + CRC16</strong>
+                  <span>MTU-aligned DigiMesh compression avoiding UART fragmentation</span>
+                </div>
+                <div class="spec-cell">
+                  <strong>2.0 s Dedup / 5.0 s TTL</strong>
+                  <span>Bounded RF DENM caching &amp; stale-packet expiry control</span>
+                </div>
+                <div class="spec-cell">
+                  <strong>70.4° Camera–LiDAR</strong>
+                  <span>0.35–12.0 m range clustering &amp; 3.2 m ego-lane corridor</span>
+                </div>
               </div>
-              <p class="metric-disclaimer">Measured specifically on the custom speed-limit sign validation set—not full end-to-end V2X system accuracy.</p>
+              <p class="metric-disclaimer">Parameters observed directly in ROS 2 node configurations (<code>v2x_obu_node</code>, <code>camera_lidar_fusion_node</code>, <code>rf_serial_manager_node</code>). Full real-world system validation and extrinsic fine-tuning remain ongoing.</p>
             </div>
 
             <div class="ml-compact">
-              <h4 class="subhead">Applied ML in Perception</h4>
-              <p>Instead of isolated toy regression scripts, machine learning here runs inside the live robotic stack:</p>
+              <h4 class="subhead">Applied Perception &amp; Fusion Pipeline</h4>
+              <p>Machine learning runs directly inside the real-time Jetson ROS 2 stack rather than standalone offline scripts:</p>
               <dl class="mini-dl">
-                <div><dt>Object detection &amp; tracking</dt><dd>YOLOv8 multi-class detection + persistent track IDs across frames</dd></div>
-                <div><dt>Transfer learning</dt><dd>Custom YOLOv8n weights trained for traffic speed-limit signs</dd></div>
-                <div><dt>Filtering &amp; suppression</dt><dd>Confidence thresholding and duplicate suppression before fusion</dd></div>
-                <div><dt>GPU edge inference</dt><dd>CUDA / PyTorch inference optimized for Jetson Orin Nano</dd></div>
+                <div><dt>Multi-class COCO detection</dt><dd>YOLOv8 inference detecting person, bicycle, car, motorcycle, bus, and truck classes</dd></div>
+                <div><dt>Persistent object tracking</dt><dd>Velocity-aware IoU Hungarian matching maintaining consistent track IDs across frames</dd></div>
+                <div><dt>Confidence &amp; overlap filtering</dt><dd>Confidence thresholding and duplicate suppression prior to LiDAR association</dd></div>
+                <div><dt>Edge GPU optimization</dt><dd>CUDA FP16 inference and model warmup tailored for Jetson Orin Nano</dd></div>
               </dl>
             </div>
           </aside>
@@ -353,11 +403,11 @@
         <div class="maturity-strip">
           <div>
             <span class="mat-label mat-done">Working Currently</span>
-            <p>ROS 2 perception nodes, GPU YOLOv8 detection/tracking, speed-sign inference, DigiMesh RF bridge, MQTT broker relay with auto-reconnect, SQLite storage, and latency logging.</p>
+            <p>Multi-sensor ROS 2 nodes, COCO YOLOv8 multi-class detection and tracking, Camera–LiDAR clustering, CAM/DENM generation, DigiMesh RF bridge with dedup/TTL, MQTT broker relay, PostgreSQL/JSONL logging, and systemd instrumentation.</p>
           </div>
           <div>
             <span class="mat-label mat-wip">Ongoing Integration</span>
-            <p>Fine extrinsic camera–LiDAR calibration, strict hardware timestamp synchronization, and full closed-loop validation across road test scenarios. No formal ETSI certification claimed.</p>
+            <p>Fine extrinsic camera–LiDAR calibration, strict hardware timestamp synchronization, and end-to-end field evaluation. Message schemas are ETSI-inspired for research; no formal standards certification claimed.</p>
           </div>
         </div>
 
@@ -365,7 +415,7 @@
           <summary>Technical stack &amp; deployment architecture notes</summary>
           <div class="tech-details-body">
             <div class="chip-group">
-              <span>ROS 2 Humble</span><span>Python</span><span>NVIDIA Jetson</span><span>YOLOv8</span><span>PyTorch</span><span>CUDA</span><span>OpenCV</span><span>LiDAR</span><span>GPS</span><span>Digi XBee XR</span><span>DigiMesh</span><span>MQTT</span><span>Mosquitto</span><span>SQLite</span><span>Linux</span><span>systemd</span>
+              <span>ROS 2 Humble</span><span>Python</span><span>NVIDIA Jetson Orin Nano</span><span>YOLOv8 (COCO)</span><span>PyTorch</span><span>CUDA</span><span>OpenCV</span><span>2D LiDAR</span><span>u-blox GPS</span><span>Digi XBee XR</span><span>DigiMesh</span><span>MQTT</span><span>Mosquitto</span><span>PostgreSQL</span><span>Linux</span><span>systemd</span>
             </div>
             <p class="repo-note">Research repositories (<code>ros2_v2x_project</code> &amp; <code>ros2-adas-v2x</code>) are private; architectural walkthroughs are available on request.</p>
           </div>
@@ -563,7 +613,7 @@
         <div class="approach-item">
           <span class="approach-num">03</span>
           <h3>Distributed Communication</h3>
-          <p>Pairing direct off-grid 920 MHz DigiMesh RF messaging for V2V alerts with resilient auto-reconnecting MQTT brokers and SQLite persistence for V2I telemetry.</p>
+          <p>Pairing direct off-grid 920 MHz DigiMesh RF messaging for V2V alerts with resilient auto-reconnecting MQTT brokers and PostgreSQL/JSONL persistence for V2I telemetry.</p>
         </div>
         <div class="approach-item">
           <span class="approach-num">04</span>
