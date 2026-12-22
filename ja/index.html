@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midathala Narendra | ロボティクス・V2X通信・エッジAIエンジニア</title>
+  <meta name="description" content="会津大学大学院（コンピュータサイエンス専攻）在籍のMidathala Narendraによるエンジニアリング・ポートフォリオ。ROS 2マルチセンサー認識、車車間/路車間V2X通信、NVIDIA JetsonエッジAI、音声AIアシスタントKALKIの開発実績を紹介しています。">
+  <meta property="og:title" content="Midathala Narendra | ロボティクス・V2X・エッジAIエンジニア">
+  <meta property="og:description" content="ROS 2ベースの自律認識、DigiMesh V2V／Mosquitto MQTT V2I通信、NVIDIA Jetson上でのエッジAI推論、KALKI音声アシスタントの開発ポートフォリオ。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nareandra.github.io/ja/">
+  <link rel="alternate" hreflang="en" href="https://nareandra.github.io/">
+  <link rel="alternate" hreflang="ja" href="https://nareandra.github.io/ja/">
+  <meta property="og:image" content="https://nareandra.github.io/assets/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://nareandra.github.io/assets/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=20261222b">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+
+<!-- NAVIGATION -->
+<header class="site-header">
+  <div class="wrap">
+    <nav class="navbar" aria-label="メインナビゲーション">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">MN</span>
+        <span class="brand-text">
+          <strong>Midathala Narendra</strong>
+          <small>Robotics · V2X · Edge AI</small>
+        </span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#projects">プロジェクト</a>
+        <a href="#approach">開発方針</a>
+        <a href="#expertise">技術スタック</a>
+        <a href="#background">経歴・学歴</a>
+        <a href="#contact">連絡先</a>
+      </div>
+
+      <div class="nav-cta">
+        <a class="lang-switch" href="../" hreflang="en" lang="en" title="English Portfolio">English</a>
+        <a class="btn-nav-cv btn-nav-jp" href="../assets/Midathala_Narendra_ATS_Resume_JP.pdf" download="Midathala_Narendra_ATS_Resume_JP.pdf">履歴書 JP ↓</a>
+        <a class="btn-nav-cv" href="../assets/Midathala_Narendra_ATS_Resume.pdf" download="Midathala_Narendra_ATS_Resume.pdf">Resume EN ↓</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く">Menu</button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../" hreflang="en" lang="en" class="mobile-lang-link">Switch to English Portfolio (英語版へ切替) →</a>
+      <a href="#projects">プロジェクト (Projects)</a>
+      <a href="#approach">研究・開発アプローチ (Approach)</a>
+      <a href="#expertise">技術スタック (Expertise)</a>
+      <a href="#background">職務経歴・学歴 (Background)</a>
+      <a href="#contact">お問い合わせ (Contact)</a>
+      <a href="../assets/Midathala_Narendra_ATS_Resume_JP.pdf" download="Midathala_Narendra_ATS_Resume_JP.pdf">日本語職務経歴書ダウンロード (PDF)</a>
+      <a href="../assets/Midathala_Narendra_ATS_Resume.pdf" download="Midathala_Narendra_ATS_Resume.pdf">英語レジュメダウンロード (1-Page PDF)</a>
+      <a href="../assets/Midathala_Narendra_CV.pdf" download="Midathala_Narendra_CV.pdf">英語フルCVダウンロード (2-Page PDF)</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- SECTION 1: HERO (DEEP NAVY BAND) -->
+  <section class="hero-band" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <div class="hero-profile-row">
+          <img src="../assets/profile.jpg" alt="Midathala Narendra 顔写真" class="hero-avatar" width="76" height="76">
+          <div class="hero-meta-badges">
+            <span class="hero-affiliation">コンピュータサイエンス修士課程 — 会津大学（日本）</span>
+            <span class="hero-domains">ROS 2 &nbsp;|&nbsp; V2X &nbsp;|&nbsp; Edge AI &nbsp;|&nbsp; Computer Vision &nbsp;·&nbsp; 福島県会津若松市</span>
+          </div>
+        </div>
+
+        <h1>自律モビリティのための知的システムを構築する</h1>
+
+        <p class="hero-lead">ロボティクス、V2X通信、エッジAI、コンピュータビジョンの融合領域に取り組み、実環境のセンサー認識と車両間の協調型情報通信を結ぶシステムを開発しています。</p>
+
+        <div class="hero-actions">
+          <a class="btn-accent" href="#projects">開発プロジェクトを見る →</a>
+          <a class="btn-outline-light" href="#contact">お問い合わせ</a>
+          <a class="btn-text-light" href="https://github.com/nareandra" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn-text-light" href="https://www.linkedin.com/in/midathala-nareandra-951730252/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+
+        <dl class="hero-focus-strip" aria-label="主な研究・開発領域">
+          <div>
+            <dt>主な研究テーマ</dt>
+            <dd>マルチセンサーV2Xフレームワーク</dd>
+          </div>
+          <div>
+            <dt>エッジ計算基盤</dt>
+            <dd>NVIDIA Jetson Orin Nano · ROS 2</dd>
+          </div>
+          <div>
+            <dt>応用AIシステム</dt>
+            <dd>KALKI 音声・経路案内アシスタント</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Technical Architecture Hero Visual -->
+      <aside class="hero-visual" aria-label="車載エッジ認識・V2Xノード構成図">
+        <div class="hero-visual-head">
+          <span class="mono-label">車載エッジ認識 &amp; V2Xノード構成</span>
+          <span class="mono-tag">システム構成図</span>
+        </div>
+
+        <svg class="hero-svg" viewBox="0 0 460 360" role="img" aria-label="カメラ・LiDAR・GPSからJetson Orin Nano ROS 2処理、DigiMesh RF V2VおよびMQTT V2Iへの構成図">
+          <defs>
+            <marker id="h-arrow-cyan" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,1 L6,3.5 L0,6 Z" fill="#06b6d4"/>
+            </marker>
+            <marker id="h-arrow-orange" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,1 L6,3.5 L0,6 Z" fill="#f97316"/>
+            </marker>
+          </defs>
+
+          <g stroke="#1e293b" stroke-width="1">
+            <line x1="20" y1="90" x2="440" y2="90"/>
+            <line x1="20" y1="210" x2="440" y2="210"/>
+            <line x1="230" y1="20" x2="230" y2="340" stroke-dasharray="3 4"/>
+          </g>
+
+          <rect x="30" y="24" width="122" height="48" rx="6" fill="#0f172a" stroke="#334155"/>
+          <text x="91" y="45" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">VISION</text>
+          <text x="91" y="61" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">RGB Camera</text>
+
+          <rect x="169" y="24" width="122" height="48" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="1.3"/>
+          <text x="230" y="45" fill="#06b6d4" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">RANGE</text>
+          <text x="230" y="61" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">2D LiDAR</text>
+
+          <rect x="308" y="24" width="122" height="48" rx="6" fill="#0f172a" stroke="#334155"/>
+          <text x="369" y="45" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">POSITION</text>
+          <text x="369" y="61" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">u-blox GPS</text>
+
+          <g stroke="#06b6d4" stroke-width="1.4" fill="none">
+            <path d="M91,72 L91,92 L180,108" marker-end="url(#h-arrow-cyan)"/>
+            <line x1="230" y1="72" x2="230" y2="106" marker-end="url(#h-arrow-cyan)"/>
+            <path d="M369,72 L369,92 L280,108" marker-end="url(#h-arrow-cyan)"/>
+          </g>
+
+          <rect x="44" y="110" width="372" height="84" rx="8" fill="#172554" fill-opacity="0.45" stroke="#06b6d4" stroke-width="1.6"/>
+          <text x="230" y="131" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">EDGE COMPUTE · NVIDIA JETSON ORIN NANO</text>
+          <text x="230" y="152" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">ROS 2 Humble · YOLOv8 CUDA + TF2 Fusion</text>
+          <text x="230" y="175" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">追跡 · 距離推定 · CAM / DENM OBU</text>
+
+          <path d="M165,194 L118,228" stroke="#f97316" stroke-width="1.6" fill="none" marker-end="url(#h-arrow-orange)"/>
+          <path d="M295,194 L342,228" stroke="#06b6d4" stroke-width="1.6" fill="none" marker-end="url(#h-arrow-cyan)"/>
+
+          <rect x="30" y="232" width="182" height="62" rx="6" fill="#0f172a" stroke="#f97316" stroke-width="1.4"/>
+          <text x="121" y="254" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">直接 V2V RF リンク</text>
+          <text x="121" y="271" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">Digi XBee 920 MHz</text>
+          <text x="121" y="286" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">DigiMesh · 非モバイル網通信</text>
+
+          <rect x="248" y="232" width="182" height="62" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="1.4"/>
+          <text x="339" y="254" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">インフラ V2I</text>
+          <text x="339" y="271" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">MQTT / Mosquitto</text>
+          <text x="339" y="286" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">IPブローカー · Postgres / JSONL</text>
+
+          <rect x="75" y="314" width="310" height="30" rx="5" fill="#0f172a" stroke="#334155"/>
+          <text x="230" y="333" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Linux Workstations · systemd · レイテンシ計測</text>
+        </svg>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FEATURED ENGINEERING PROJECTS -->
+  <section class="section-light" id="projects">
+    <div class="wrap">
+      <header class="section-intro">
+        <span class="kicker">01 · 主なエンジニアリング実績</span>
+        <h2>実機ハードウェア・通信・AI統合システム</h2>
+        <p>車載エッジAI認識、ハイブリッドV2V/V2I無線通信、および音声操作による高度経路案内を統合した2つの主力プロジェクトです。</p>
+      </header>
+
+      <!-- PROJECT 1: V2X FRAMEWORK -->
+      <article class="showcase-block" id="project-v2x">
+        <div class="showcase-header">
+          <div>
+            <div class="status-strip">
+              <span class="badge-navy">主要研究プロジェクト</span>
+              <span class="badge-teal">ROS 2 + RF / MQTT 稼働中</span>
+              <span class="badge-orange">キャリブレーション・同期 継続調整中</span>
+            </div>
+            <h3>インテリジェントV2X通信・マルチセンサー認識フレームワーク</h3>
+          </div>
+          <div class="showcase-meta">
+            <span>2025年 – 現在</span>
+            <span>会津大学 · システム研究</span>
+          </div>
+        </div>
+
+        <div class="story-strip">
+          <div class="story-col">
+            <span class="story-label">現在の課題（研究ギャップ）</span>
+            <p>従来のADAS搭載車両ではカメラやLiDAR等のセンサー情報は自車内で閉じて処理され、周辺車両へ直接共有されません。そのため携帯網が利用できない・不安定な環境では、自車センサー範囲外の危険を事前に把握することが困難です。</p>
+          </div>
+          <div class="story-col">
+            <span class="story-label">研究の意義</span>
+            <p>V2X通信により先行車両が検知した歩行者・障害物・道路危険を周辺車両へ即時に共有できれば、見通しの悪い箇所や危険事象に遭遇する前の協調的な周囲認識が可能となり、通信インフラに過度に依存しない安全運転支援を実現できます。</p>
+          </div>
+          <div class="story-col">
+            <span class="story-label">フレームワークの目的</span>
+            <p>NVIDIA Jetson Orin Nano上のROS 2 Humble基盤でカメラ・LiDAR・GPSから検出した物体と危険情報をETSI参考仕様に基づくCAM/DENMメッセージへ変換し、920 MHz直接RF（V2V）とMosquitto MQTT（V2I）で配信する仕組みを構築しています。</p>
+          </div>
+        </div>
+
+        <!-- Interactive 8-Stage V2X Pipeline Diagram -->
+        <div class="arch-container">
+          <div class="arch-bar">
+            <span class="mono-label">V2X 認識・通信パイプライン</span>
+            <span class="arch-hint">各ステージをクリックすると詳細を確認できます</span>
+          </div>
+          <div class="arch-scroll">
+            <svg id="v2x-diagram" class="arch-svg" viewBox="0 0 880 390" role="img" aria-label="センサー入力からROS 2処理、YOLOv8検出、カメラLiDAR統合、CAM/DENM生成、RF・MQTT出力までの構成図">
+              <defs>
+                <marker id="v-arrow-teal" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#0f766e"/>
+                </marker>
+                <marker id="v-arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#ea580c"/>
+                </marker>
+              </defs>
+
+              <g stroke="#0f766e" stroke-width="1.6" fill="none">
+                <line x1="194" y1="68" x2="228" y2="68" marker-end="url(#v-arrow-teal)"/>
+                <line x1="406" y1="68" x2="440" y2="68" marker-end="url(#v-arrow-teal)"/>
+                <line x1="618" y1="68" x2="652" y2="68" marker-end="url(#v-arrow-teal)"/>
+                <path d="M742,96 L742,138 L440,138 L440,162" stroke="#64748b" stroke-dasharray="4 3" marker-end="url(#v-arrow-teal)"/>
+                <path d="M350,204 L214,204 L214,234" stroke="#ea580c" marker-end="url(#v-arrow-orange)"/>
+                <path d="M530,204 L666,204 L666,234" stroke="#0f766e" marker-end="url(#v-arrow-teal)"/>
+                <path d="M214,284 L214,310 L356,326" stroke="#ea580c" marker-end="url(#v-arrow-orange)"/>
+                <path d="M666,284 L666,310 L524,326" stroke="#0f766e" marker-end="url(#v-arrow-teal)"/>
+                <line x1="590" y1="336" x2="634" y2="336" marker-end="url(#v-arrow-teal)"/>
+              </g>
+
+              <g class="arch-node selected" tabindex="0" data-layer="1. CAMERA + LiDAR + GPS" data-detail="Logitech C920 RGBカメラ、YDLIDAR T-mini Plus SH 2D LiDAR、u-blox GPSレシーバーから映像・測距スキャン・位置座標を取得します。">
+                <rect x="18" y="40" width="176" height="56" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="106" y="63" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">SENSORS</text>
+                <text x="106" y="81" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Camera + LiDAR + GPS</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="2. ROS 2 センサー処理 &amp; TF2" data-detail="カスタムROS 2 Humbleノードによりセンサー入力、ナノ秒ヘッダのタイムスタンプ照合、およびtf2_ros座標変換を行います。">
+                <rect x="230" y="40" width="176" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="318" y="63" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">MIDDLEWARE</text>
+                <text x="318" y="81" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">ROS 2 Processing + TF2</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="3. YOLOv8 物体検出 &amp; 追跡" data-detail="Jetson Orin Nano上でCOCO学習済みYOLOv8によるマルチクラス検出（歩行者、自転車、車、バイク、バス、トラック）、IoU Hungarian追跡ID付与、信頼度・重複抑制を実行します。">
+                <rect x="442" y="40" width="176" height="56" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+                <text x="530" y="63" fill="#ea580c" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">EDGE VISION</text>
+                <text x="530" y="81" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">YOLOv8 + Object Tracking</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="4. カメラ・LiDARフュージョン" data-detail="2Dカメラ検出ボックスとLiDAR角度スキャンクラスタ（HFOV 70.4度・距離0.35〜12.0 m）を関連付け、物体距離推定と自車線近接判定を行います。">
+                <rect x="654" y="40" width="176" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="742" y="63" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">FUSION</text>
+                <text x="742" y="81" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Camera–LiDAR Fusion</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="5. ハザード評価 &amp; CAM/DENM生成 (OBU)" data-detail="自車線コリドー内の危険度を評価し、局所ID・危険度・GPS座標・時刻を含むETSI参考仕様のCAM（2 Hz）およびイベントDENMを生成します（研究プロトタイプ）。">
+                <rect x="260" y="164" width="360" height="52" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="440" y="185" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">ON-BOARD UNIT (OBU)</text>
+                <text x="440" y="203" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Hazard Assessment → CAM / DENM Messages</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="6A. 直接RF通信 V2V (Digi XBee 920 MHz)" data-detail="インターネット回線不要のDigiMesh 920 MHz直接RF通信。160 B未満のMTU整合圧縮・CRC16検証・2.0秒重複排除・5.0秒TTL期限管理を実装しています。">
+                <rect x="74" y="236" width="280" height="48" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="214" y="256" fill="#ea580c" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">V2V · DIRECT RF</text>
+                <text x="214" y="273" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Digi XBee XR 920 MHz DigiMesh</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="6B. インフラ通信 V2I (MQTT / Mosquitto)" data-detail="自動再接続機能を持つROS 2 MQTT送信・受信ノードにより、Linuxサーバー群へ構造化テレメトリーを配信します。">
+                <rect x="526" y="236" width="280" height="48" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="666" y="256" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">V2I · IP BROKER</text>
+                <text x="666" y="273" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">MQTT / Mosquitto Broker</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="7. リモート受信 &amp; イベント監視 (systemd)" data-detail="Linux上でsystemdとjournalログにより管理される受信サービスがアラートを受信し、エンドツーエンド通信遅延等を監視します。">
+                <rect x="290" y="312" width="300" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="440" y="332" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">RECEIVER &amp; TELEMETRY</text>
+                <text x="440" y="349" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Remote Monitor (Linux / systemd)</text>
+              </g>
+
+              <g class="arch-node" tabindex="0" data-layer="8. PostgreSQL &amp; JSONL イベント保存" data-detail="サーバー側のMQTTレコーダーが受信したCAM／DENMイベントと遅延計測値をPostgreSQL（v2x_denm_events, v2x_cam_telemetry）およびJSONLログへ保存します。">
+                <rect x="636" y="312" width="200" height="48" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="736" y="332" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">STORAGE</text>
+                <text x="736" y="349" fill="#0f172a" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">PostgreSQL + JSONL Log</text>
+              </g>
+            </svg>
+          </div>
+          <div class="arch-inspector" aria-live="polite">
+            <strong id="v2x-layer-name">1. CAMERA + LiDAR + GPS</strong>
+            <span id="v2x-layer-detail">Logitech C920 RGBカメラ、YDLIDAR T-mini Plus SH 2D LiDAR、u-blox GPSレシーバーから映像・測距スキャン・位置座標を取得します。</span>
+          </div>
+        </div>
+
+        <!-- Two-Column Implementation & System Profile -->
+        <div class="v2x-body-grid">
+          <div class="impl-sections">
+            <h4 class="subhead">実装内容</h4>
+
+            <div class="impl-block">
+              <h5>マルチセンサー ROS 2 統合</h5>
+              <ul class="clean-list">
+                <li>カスタムROS 2 HumbleノードによりRGBカメラ（Logitech C920）、2D LiDAR（YDLIDAR T-mini Plus SH）、u-blox GPSを統合。</li>
+                <li>ナノ秒ヘッダによるタイムスタンプ照合および <code>tf2_ros</code> 座標変換を実装。</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>マルチクラス物体検出・追跡</h5>
+              <ul class="clean-list">
+                <li>COCO学習済みウェイトを用いたGPUアクセラレーション対応YOLOv8物体検出を実装。</li>
+                <li>歩行者、自転車、自動車、オートバイ、バス、トラックなど複数の道路利用者カテゴリを検出。</li>
+                <li>信頼度フィルタリング、IoU Hungarian法による永続追跡ID管理、重複検出抑制を実装。</li>
+                <li>NVIDIA Jetson Orin Nano向けにエッジ推論を最適化（FP16 CUDA実行、モデルウォームアップ、スレッド制御）。</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>カメラ・LiDAR フュージョン</h5>
+              <ul class="clean-list">
+                <li>2Dカメラ物体検出領域と水平FOV内のLiDAR角度スキャン・クラスタを関連付け。</li>
+                <li>LiDAR測距値を用いた物体距離推定、時系列トラック平滑化、自車線コリドーの近接ハザード判定を実装。</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>V2X メッセージ生成・通信</h5>
+              <ul class="clean-list">
+                <li>周期CAMおよびイベント駆動DENMメッセージを生成するカスタムROS 2コンポーネントを構築。</li>
+                <li><strong>Digi XBee XR 920 MHz DigiMesh</strong>モジュールを用いたMTU整合パケットによる直接RF通信を実装。</li>
+                <li>自動再接続機能を備えた<strong>MQTT</strong>分散通信を実装。</li>
+                <li>シリアルマネージャにRF DENM重複排除・TTL有効期限管理を実装し、受信側では<strong>PostgreSQLおよびJSONL</strong>によるイベント記録を構築。</li>
+              </ul>
+            </div>
+
+            <div class="impl-block">
+              <h5>システム計測・運用管理</h5>
+              <ul class="clean-list">
+                <li>物体検出の推論レイテンシ／FPS、センサー配信レート、圧縮RFペイロードサイズ、エンドツーエンド通信遅延を計測。</li>
+                <li>Linux <code>systemd</code>サービス（ロック制御・自動再起動・journal監視）による運用を構成。</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="ml-focus-panel">
+            <div class="metric-callout">
+              <div class="metric-kicker">検証済みシステム構成・プロトコル仕様</div>
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <strong>2 Hz CAM / Event DENM</strong>
+                  <span>ROS 2・RF・MQTTを介した優先度付きOBU通知</span>
+                </div>
+                <div class="spec-cell">
+                  <strong>&lt; 160 B + CRC16</strong>
+                  <span>UART断片化を防ぐMTU整合DigiMesh圧縮</span>
+                </div>
+                <div class="spec-cell">
+                  <strong>重複排除 2.0 s / TTL 5.0 s</strong>
+                  <span>RF DENMキャッシュと期限切れパケット制御</span>
+                </div>
+                <div class="spec-cell">
+                  <strong>70.4° Camera–LiDAR</strong>
+                  <span>0.35–12.0 m距離クラスタリングと幅3.2 m自車線判定</span>
+                </div>
+              </div>
+              <p class="metric-disclaimer"><code>v2x_obu_node</code>、<code>camera_lidar_fusion_node</code>、<code>rf_serial_manager_node</code>等の実装設定から直接確認した仕様です。実車評価および外部パラメータ微調整は現在も継続中です。</p>
+            </div>
+
+            <div class="ml-compact">
+              <h4 class="subhead">実環境における認識・フュージョン構成</h4>
+              <p>独立した実験スクリプトではなく、Jetson上のリアルタイムROS 2スタック内で機械学習推論を実行しています：</p>
+              <dl class="mini-dl">
+                <div><dt>マルチクラスCOCO検出</dt><dd>YOLOv8により歩行者・自転車・車・バイク・バス・トラックを検出</dd></div>
+                <div><dt>永続オブジェクト追跡</dt><dd>速度予測付きIoU Hungarian照合によるフレーム間の追跡ID維持</dd></div>
+                <div><dt>信頼度・重複フィルタ</dt><dd>LiDAR照合前の信頼度閾値判定および重複バウンディングボックス抑制</dd></div>
+                <div><dt>エッジGPU最適化</dt><dd>Jetson Orin Nano向けCUDA FP16推論と初回ウォームアップ処理</dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <div class="maturity-strip">
+          <div>
+            <span class="mat-label mat-done">現在動作中の機能</span>
+            <p>マルチセンサーROS 2ノード、COCO YOLOv8検出・追跡、カメラ・LiDARクラスタ統合、CAM/DENM生成、重複排除・TTL対応DigiMesh RFブリッジ、MQTT連携、PostgreSQL/JSONL記録、systemd監視。</p>
+          </div>
+          <div>
+            <span class="mat-label mat-wip">継続開発・検証中</span>
+            <p>外部カメラ・LiDARキャリブレーションの微調整、厳密なハードウェア時刻同期、および実走行環境でのエンドツーエンド検証。メッセージ構造はETSIを参考にした研究仕様であり、公的規格認証取得を主張するものではありません。</p>
+          </div>
+        </div>
+
+        <details class="tech-details">
+          <summary>技術スタック・デプロイ構成詳細を開く</summary>
+          <div class="tech-details-body">
+            <div class="chip-group">
+              <span>ROS 2 Humble</span><span>Python</span><span>NVIDIA Jetson Orin Nano</span><span>YOLOv8 (COCO)</span><span>PyTorch</span><span>CUDA</span><span>OpenCV</span><span>2D LiDAR</span><span>u-blox GPS</span><span>Digi XBee XR</span><span>DigiMesh</span><span>MQTT</span><span>Mosquitto</span><span>PostgreSQL</span><span>Linux</span><span>systemd</span>
+            </div>
+            <p class="repo-note">研究用リポジトリ（<code>ros2_v2x_project</code>・<code>ros2-adas-v2x</code>）は非公開管理です。アーキテクチャ説明をご希望の際はご連絡ください。</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- PROJECT 2: KALKI -->
+      <article class="showcase-block showcase-kalki" id="project-kalki">
+        <div class="showcase-header">
+          <div>
+            <div class="status-strip">
+              <span class="badge-teal">コア音声・地図パイプライン実装済み</span>
+              <span class="badge-orange">実機フィールド調整中</span>
+              <span class="badge-muted">ライブV2X連携 計画段階</span>
+            </div>
+            <h3>KALKI — AI搭載パーソナル音声アシスタント</h3>
+          </div>
+          <div class="showcase-meta">
+            <span>2026年 – 現在</span>
+            <span>FastAPI · Android · Wear OS</span>
+          </div>
+        </div>
+
+        <div class="kalki-split">
+          <div class="kalki-main">
+            <p class="kalki-lead">KALKIは、スマートフォンおよびスマートウォッチ環境において、自然な音声対話、情報検索、ならびに経路案内支援を提供するために設計したパーソナルAI音声アシスタントです。</p>
+
+            <div class="arch-container">
+              <div class="arch-bar">
+                <span class="mono-label">KALKI 音声対話・経路案内パイプライン</span>
+                <span class="arch-hint">各ステージをクリックして詳細を確認</span>
+              </div>
+              <div class="arch-scroll">
+                <svg id="kalki-diagram" class="arch-svg" viewBox="0 0 640 330" role="img" aria-label="モバイル・ウォッチUIから音声入力、Faster-Whisper文字起こし、FastAPI、Gemini LLM、Valhalla経路計算、TTS音声出力までのフロー図">
+                  <defs>
+                    <marker id="k2-arrow-teal" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="#0f766e"/>
+                    </marker>
+                    <marker id="k2-arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="#ea580c"/>
+                    </marker>
+                  </defs>
+
+                  <g stroke="#0f766e" stroke-width="1.5" fill="none">
+                    <line x1="200" y1="54" x2="228" y2="54" marker-end="url(#k2-arrow-teal)"/>
+                    <line x1="410" y1="54" x2="438" y2="54" marker-end="url(#k2-arrow-teal)"/>
+                    <path d="M530,80 L530,108 L110,108 L110,126" stroke="#64748b" stroke-dasharray="3 3" marker-end="url(#k2-arrow-teal)"/>
+                    <line x1="200" y1="154" x2="228" y2="154" marker-end="url(#k2-arrow-orange)"/>
+                    <line x1="410" y1="154" x2="438" y2="154" marker-end="url(#k2-arrow-teal)"/>
+                    <path d="M530,180 L530,206 L190,206 L190,226" stroke="#64748b" stroke-dasharray="3 3" marker-end="url(#k2-arrow-teal)"/>
+                    <line x1="310" y1="254" x2="352" y2="254" marker-end="url(#k2-arrow-teal)"/>
+                  </g>
+
+                  <g class="arch-node selected" tabindex="0" data-layer="1. モバイル / スマートウォッチ UI" data-detail="Android Jetpack ComposeスマートフォンアプリおよびMapLibre経路表示対応のWear OSスマートウォッチコンパニオン。">
+                    <rect x="18" y="28" width="182" height="52" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+                    <text x="109" y="49" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">CLIENT UI</text>
+                    <text x="109" y="66" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Phone / Watch App</text>
+                  </g>
+
+                  <g class="arch-node" tabindex="0" data-layer="2. 音声入力・ウェイク検出" data-detail="オフラインVoskによる「Hey Kalki」ウェイクワード検出後、VADによる発話区間音声録音を開始します。">
+                    <rect x="230" y="28" width="180" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                    <text x="320" y="49" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">CAPTURE</text>
+                    <text x="320" y="66" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Wake + Speech Input</text>
+                  </g>
+
+                  <g class="arch-node" tabindex="0" data-layer="3. 音声認識 (Faster-Whisper STT)" data-detail="会津若松や郡山などの日本の地名認識を意識したプロンプト補助付きの量子化Faster-Whisperで音声をテキスト化します。">
+                    <rect x="440" y="28" width="180" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                    <text x="530" y="49" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">TRANSCRIPTION</text>
+                    <text x="530" y="66" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Speech-to-Text (Whisper)</text>
+                  </g>
+
+                  <g class="arch-node" tabindex="0" data-layer="4. FastAPI バックエンド" data-detail="音声対話 (/v1/converse)・テキスト (/v1/converse-text)・セッション状態管理・遅延ログを担うモジュール型Python FastAPI + Uvicornサーバー。">
+                    <rect x="18" y="128" width="182" height="52" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+                    <text x="109" y="149" fill="#ea580c" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">API SERVER</text>
+                    <text x="109" y="166" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">FastAPI Backend</text>
+                  </g>
+
+                  <g class="arch-node" tabindex="0" data-layer="5. LLM推論 (Gemini + ルール解析)" data-detail="高速なローカルルールパーサーとGemini API構造化JSON抽出を組み合わせ、追加質問を含む複数ターン対話を処理します。">
+                    <rect x="230" y="128" width="180" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                    <text x="320" y="149" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">REASONING</text>
+                    <text x="320" y="166" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Gemini LLM + Rules</text>
+                  </g>
+
+                  <g class="arch-node" tabindex="0" data-layer="6. 経路探索 &amp; データ統合 (Valhalla)" data-detail="Nominatimジオコーディング、Valhalla複数代替経路検索、および過去交通量・降雨量データを用いた実験的スコアリングを実行します。">
+                    <rect x="440" y="128" width="180" height="52" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+                    <text x="530" y="149" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">ROUTING &amp; TOOLS</text>
+                    <text x="530" y="166" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Valhalla + Context APIs</text>
+                  </g>
+
+                  <g class="arch-node" tabindex="0" data-layer="7. 音声合成 (Native TTS)" data-detail="Android／Wear OSの標準TextToSpeechにより応答文を音声再生し、完了コールバックで自声の誤認識を防ぎます。">
+                    <rect x="80" y="228" width="230" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                    <text x="195" y="249" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">SYNTHESIS</text>
+                    <text x="195" y="266" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Text-to-Speech Engine</text>
+                  </g>
+
+                  <g class="arch-node" tabindex="0" data-layer="8. 音声応答 &amp; 地図表示出力" data-detail="案内音声、Polyline6経路ジオメトリ、所要時間・距離カード、およびデータカバレッジ警告を端末へ表示します。">
+                    <rect x="354" y="228" width="230" height="52" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                    <text x="469" y="249" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">OUTPUT</text>
+                    <text x="469" y="266" fill="#0f172a" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Voice Response + Route Map</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="arch-inspector" aria-live="polite">
+                <strong id="kalki-layer-name">1. モバイル / スマートウォッチ UI</strong>
+                <span id="kalki-layer-detail">Android Jetpack ComposeスマートフォンアプリおよびMapLibre経路表示対応のWear OSスマートウォッチコンパニオン。</span>
+              </div>
+            </div>
+
+            <h4 class="subhead" style="margin-top:24px;">主な開発内容</h4>
+            <ul class="clean-list">
+              <li>音声入力・テキスト入力・経路計算・端末間セッション同期APIを備えたモジュール型Python <strong>FastAPI</strong>バックエンドを開発。</li>
+              <li><strong>Gemini API</strong>による構造化スキーマ抽出とローカルルール解析を組み合わせ、自然な追加指示にも対応した対話処理を実装。</li>
+              <li>Androidスマートフォン・Wear OSスマートウォッチ双方におけるウェイクワード検出、マイク録音、標準Text-to-Speech再生ワークフローを構築。</li>
+              <li><strong>Valhalla</strong>代替ルート検索とMapLibre（OpenStreetMap）描画を統合し、複数経路候補とターンバイターン案内を表示。</li>
+              <li>過去の交通・降雨スナップショットを用いた重み付け経路スコアリング手法と、データ不足時の高速ルート自動フォールバックを設計。</li>
+            </ul>
+
+            <div class="formula-callout">
+              <span class="formula-tag">提案スコアリング式（過去データセットでの検証アプローチ）</span>
+              <code>CombinedScore = α × TrafficScore + (1 − α) × RainfallScore</code>
+            </div>
+          </div>
+
+          <!-- Right: Real Android Device Proof Screenshot -->
+          <aside class="kalki-proof-col">
+            <figure class="phone-mockup">
+              <div class="phone-bezel">
+                <img src="../assets/kalki-mobile-proof.jpg" alt="会津から郡山への経路をValhalla・OSM・MapLibreで算出表示しているKALKI Android実機画面" width="445" height="1024" loading="lazy">
+              </div>
+              <figcaption>
+                <strong>Android実機動作キャプチャ</strong>
+                <span>会津→郡山の経路をValhalla＆OSM経由でMapLibre上に描画した画面。<em>Fastest（56 min · 63.2 km）</em>と<em>KALKI Optimal（1h 10m）</em>を比較表示し、過去データ注記も明示しています。</span>
+              </figcaption>
+            </figure>
+
+            <div class="kalki-links-box">
+              <span class="repo-note">FastAPIバックエンド（<code>Kalki-backend</code>）、Androidクライアント、およびWear OSコンパニオンは現在プライベート開発リポジトリで管理しています（コード解説は個別対応可能）。</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="maturity-three">
+          <div>
+            <span class="mat-label mat-done">実装済み</span>
+            <p>FastAPIサーバー、Whisper音声認識、Gemini意図抽出、Valhalla/Nominatim経路探索、過去データ基準スコアリング＋カバレッジ検証、Android/Wear OS MapLibre表示。</p>
+          </div>
+          <div>
+            <span class="mat-label mat-wip">開発中</span>
+            <p>実走行GPSによる自動リルート精度向上、Wi-Fi/テザリング環境下での時計連携評価、およびウェイク検出から音声応答までの遅延計測。</p>
+          </div>
+          <div>
+            <span class="mat-label mat-plan">今後の計画</span>
+            <p>Jetson V2XノードからのリアルタイムCAM/DENM危険情報取り込みと、過去のCSVアーカイブを超えたライブ交通・気象フィード連携。</p>
+          </div>
+        </div>
+
+        <details class="tech-details">
+          <summary>KALKI 技術スタック・構成メモを開く</summary>
+          <div class="tech-details-body">
+            <div class="chip-group">
+              <span>Python</span><span>FastAPI</span><span>Gemini API</span><span>REST APIs</span><span>JavaScript</span><span>Speech Processing</span><span>Valhalla</span><span>Faster-Whisper</span><span>Kotlin / Compose</span><span>Wear OS</span><span>MapLibre</span>
+            </div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RESEARCH & ENGINEERING APPROACH -->
+  <section class="section-dark" id="approach">
+    <div class="wrap">
+      <header class="section-intro dark-intro">
+        <span class="kicker kicker-cyan">02 · 研究・エンジニアリング方針</span>
+        <h2>設計・統合・評価に対する基本姿勢</h2>
+        <p>センサーノイズ、組み込み計算資源の制約、無線帯域制限、そして定量的な遅延計測といった実機環境の制約を前提に設計しています。</p>
+      </header>
+
+      <div class="approach-grid">
+        <div class="approach-item">
+          <span class="approach-num">01</span>
+          <h3>実機センサー統合</h3>
+          <p>単眼カメラ、2D LiDAR、GPSレシーバーをハードウェアドライバ、座標フレーム（TF2）、時刻照合を通して一貫したROS 2パイプラインに統合します。</p>
+        </div>
+        <div class="approach-item">
+          <span class="approach-num">02</span>
+          <h3>エッジAI推論の最適化</h3>
+          <p>追跡や通信ノードとGPU/CPU資源を共有するNVIDIA Jetson上で、YOLOv8／PyTorch／CUDAを実用的な計算負荷へ最適化します。</p>
+        </div>
+        <div class="approach-item">
+          <span class="approach-num">03</span>
+          <h3>分散無線・IP通信</h3>
+          <p>携帯網に依存しない920 MHz DigiMesh RFによるV2V通知と、自動再接続対応MQTT＋PostgreSQL/JSONL保存のV2I構成を適切に使い分けます。</p>
+        </div>
+        <div class="approach-item">
+          <span class="approach-num">04</span>
+          <h3>遅延・通信性能の定量計測</h3>
+          <p>理想化されたベンチマークではなく、推論時間、パイプライン処理周期、RFパケットサイズ、実通信遅延を計測して評価します。</p>
+        </div>
+        <div class="approach-item">
+          <span class="approach-num">05</span>
+          <h3>ROS 2 モジュラー設計</h3>
+          <p>取得・認識・統合・通信を疎結合なROS 2ノードへ分割し、各機能の独立テスト、再起動、ログ追跡を可能にしています。</p>
+        </div>
+        <div class="approach-item">
+          <span class="approach-num">06</span>
+          <h3>ハード・ソフト・インフラ一貫運用</h3>
+          <p>シリアルポート、USBデバイス管理、Linux <code>systemd</code>常駐化、ネットワークルーティングまで実環境運用を含めて設計します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TECHNICAL EXPERTISE -->
+  <section class="section-white" id="expertise">
+    <div class="wrap">
+      <header class="section-intro">
+        <span class="kicker">03 · 技術スタック</span>
+        <h2>保有技術・使用経験</h2>
+        <p>大学院でのロボティクス研究、音声AIソフトウェア開発、およびシステム管理者としての実務で使用してきた技術群です。</p>
+      </header>
+
+      <div class="expertise-rows">
+        <div class="exp-row">
+          <div class="exp-cat">ロボティクス・自律システム</div>
+          <div class="exp-chips">
+            <span>ROS 2</span><span>V2X</span><span>V2V</span><span>V2I</span><span>CAM/DENM設計概念</span><span>Sensor Fusion</span><span>TF2</span>
+          </div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-cat">コンピュータビジョン・エッジAI</div>
+          <div class="exp-chips">
+            <span>YOLOv8</span><span>PyTorch</span><span>CUDA</span><span>OpenCV</span><span>物体検出</span><span>物体追跡</span><span>モデル評価</span><span>NVIDIA Jetson</span>
+          </div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-cat">通信・ネットワーク基盤</div>
+          <div class="exp-chips">
+            <span>MQTT</span><span>Mosquitto</span><span>DigiMesh</span><span>RF通信</span><span>TCP/IP</span><span>Linux</span><span>SSH</span><span>systemd</span>
+          </div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-cat">バックエンド・AI統合</div>
+          <div class="exp-chips">
+            <span>Python</span><span>FastAPI</span><span>REST APIs</span><span>Gemini API</span><span>SQLite</span><span>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="exp-row">
+          <div class="exp-cat">DevOps・システム運用</div>
+          <div class="exp-chips">
+            <span>Linux管理</span><span>ネットワーク運用</span><span>Docker</span><span>Azure</span><span>Microsoft 365</span><span>障害切り分け</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EXPERIENCE & EDUCATION -->
+  <section class="section-light" id="background">
+    <div class="wrap">
+      <header class="section-intro">
+        <span class="kicker">04 · 経歴・学歴</span>
+        <h2>職務経歴および学歴</h2>
+      </header>
+
+      <div class="bg-two-col">
+        <div>
+          <h3 class="col-heading">職務経歴</h3>
+          <div class="timeline-list">
+            <div class="tl-entry">
+              <div class="tl-head">
+                <h4>システム管理者 — RV PU College</h4>
+                <span>2025年2月 – 2026年3月</span>
+              </div>
+              <ul class="clean-list">
+                <li>学内ネットワークの運用管理および実験室・PC環境のシステム障害対応を担当。</li>
+                <li>Linuxサーバー・端末の保守および運用管理を実施。</li>
+                <li>IPベースCCTV監視システムの学内ネットワーク統合とハードウェア／ソフトウェア不具合解消を担当。</li>
+              </ul>
+            </div>
+
+            <div class="tl-entry">
+              <div class="tl-head">
+                <h4>IT管理者 — Mecwin Technology Pvt Ltd（バンガロール）</h4>
+                <span>2024年8月 – 2025年1月</span>
+              </div>
+              <ul class="clean-list">
+                <li>WindowsおよびLinux混在環境における技術サポート・ソフトウェア導入を実施。</li>
+                <li>Microsoft Azureクラウド環境の監視およびMicrosoft 365ユーザー・アクセス権管理を担当。</li>
+                <li>Sophos Endpoint Protectionを用いたエンドポイントセキュリティ監視を実施。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="col-heading">学歴・資格</h3>
+          <div class="edu-stack">
+            <div class="edu-entry">
+              <div class="edu-top">
+                <h4>会津大学（University of Aizu, 日本）</h4>
+                <span class="mono-pill">2026年 – 2028年5月（修了見込）</span>
+              </div>
+              <div class="edu-deg">コンピュータサイエンス修士（MS, Computer Science）</div>
+              <p class="edu-sub">分散V2X通信、ROS 2マルチセンサーフュージョン、NVIDIA Jetson上のエッジAI認識に関する研究に従事。</p>
+            </div>
+
+            <div class="edu-entry">
+              <div class="edu-top">
+                <h4>カラサリンガム大学（インド）</h4>
+                <span class="mono-pill">2024年5月 卒業</span>
+              </div>
+              <div class="edu-deg">コンピュータサイエンス学士（BSc） · CGPA: 7.47 / 10</div>
+
+              <div class="undergrad-cred">
+                <div class="cred-kicker">学部取得資格 · IBM / CREDLY</div>
+                <div class="cred-title">Cyber Security &amp; Forensics Graduate</div>
+                <p class="cred-desc">ITシステム・アプリケーションセキュリティ、物理・ネットワークセキュリティ、デジタルフォレンジック、情報セキュリティガバナンスを修了。</p>
+                <a class="cred-link" href="https://www.credly.com/badges/03c17b55-5182-4122-81f9-f589ac782972/linked_in?t=se91l5" target="_blank" rel="noopener noreferrer">Credly認証バッジを確認 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lang-inline">
+            <span>言語：</span> <strong>英語</strong>（流暢） · <strong>テルグ語</strong>（母語） · <strong>日本語</strong>（初級・日常会話勉強中）
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CONTACT -->
+  <section class="contact-band" id="contact">
+    <div class="wrap">
+      <div class="contact-layout">
+        <div class="contact-id">
+          <img src="../assets/profile.jpg" alt="Midathala Narendra プロフィール写真" class="contact-avatar" width="120" height="120" loading="lazy">
+          <div>
+            <span class="kicker kicker-cyan">お問い合わせ</span>
+            <h2>ロボティクス・自動運転・V2X・エッジAIに関するご相談はこちら</h2>
+            <p>日本国内および海外のロボティクス開発、自動運転認識、ADAS・V2X研究開発、エッジAIエンジニア職やインターンシップのご連絡をお待ちしております。</p>
+            <div class="contact-buttons">
+              <a class="btn-accent" href="mailto:narendram1218@gmail.com">メールを送る</a>
+              <a class="btn-outline-light" href="../assets/Midathala_Narendra_ATS_Resume_JP.pdf" download="Midathala_Narendra_ATS_Resume_JP.pdf">日本語職務経歴書 (PDF)</a>
+              <a class="btn-outline-light" href="../assets/Midathala_Narendra_ATS_Resume.pdf" download="Midathala_Narendra_ATS_Resume.pdf">ATS Resume EN (PDF)</a>
+              <a class="btn-outline-light" href="../assets/Midathala_Narendra_CV.pdf" download="Midathala_Narendra_CV.pdf">Full ATS CV (PDF)</a>
+            </div>
+          </div>
+        </div>
+
+        <dl class="contact-details">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:narendram1218@gmail.com">narendram1218@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a href="tel:+8170-9039-7424">070-9039-7424</a></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/midathala-nareandra-951730252/" target="_blank" rel="noopener noreferrer">midathala-nareandra-951730252 ↗</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/nareandra" target="_blank" rel="noopener noreferrer">github.com/nareandra ↗</a></dd>
+          </div>
+          <div>
+            <dt>所属</dt>
+            <dd>会津大学（University of Aizu）· 福島県会津若松市</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© Midathala Narendra — ロボティクス・自律システム・V2X・エッジAI</span>
+    <span>福島県会津若松市 · <a href="../" style="color:#22d3ee;">English Version</a></span>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261211b" defer></script>
+</body>
+</html>
